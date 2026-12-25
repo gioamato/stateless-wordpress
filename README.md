@@ -20,7 +20,7 @@ Each image is published under three tags on [Docker Hub](https://hub.docker.com/
 | `<image>-<version>-alpine` | `wordpress-7.1.3-alpine` | every release of that upstream WordPress/NGINX version |
 | `<image>-<version>-alpine-<commit>` | `wordpress-7.1.3-alpine-dee6de0` | never: each commit is released once, so use it to roll back to a known build |
 
-A release is published only after both architectures pass the smoke test (see [Testing](#testing)), and only for the images whose directory changed.
+A release is published only after both architectures pass the smoke test (see [Testing](#testing)), and only for the images whose directory changed. Merges to `master` are released right away, auto-merged dependency updates by a daily run.
 
 ### Pinning in production
 
@@ -79,6 +79,16 @@ tests/smoke.sh
 ```
 
 The smoke test uses its own Compose project and port (`SMOKE_PORT`, default `8089`), so it can run next to the local development stack.
+
+## Dependency Updates
+
+Dependabot checks weekly and proposes versions that are at least 5 days old; security updates are not delayed. Once CI passes:
+
+| Update | Patch | Minor | Major |
+|---|---|---|---|
+| NGINX, Composer image, GitHub Actions | auto-merge | auto-merge | manual |
+| WordPress, wp-cli and MySQL images | auto-merge | manual | manual |
+| Bundled plugins and theme (`composer.json`) | manual | manual | manual |
 
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.

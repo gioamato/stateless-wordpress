@@ -12,13 +12,21 @@ jobs:
     steps:
       - name: Fetch Metadata
         id: metadata
-        uses: dependabot/fetch-metadata@v3.1.0
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
       - name: Enable auto-merge
+        # Left for manual review: majors, bundled plugins/theme (the composer ecosystem), and
+        # minors of WordPress and MySQL, whose X.Y releases are feature releases
         if: |
-          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
-          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+          steps.metadata.outputs.package-ecosystem != 'composer' && (
+            steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+            (
+              steps.metadata.outputs.update-type == 'version-update:semver-minor' &&
+              steps.metadata.outputs.dependency-names != 'wordpress' &&
+              steps.metadata.outputs.dependency-names != 'mysql'
+            )
+          )
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{github.event.pull_request.html_url}}
