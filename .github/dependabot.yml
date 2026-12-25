@@ -1,14 +1,47 @@
 version: 2
+# Which of these PRs merge by themselves is decided in workflows/dependabot-automerge.yml.
+# Cooldowns only delay version updates: security updates are opened right away.
 updates:
+  # Base images, and the MySQL image in the Kubernetes example
   - package-ecosystem: "docker"
-    directory: "/nginx/"
+    directories:
+      - "/nginx"
+      - "/wordpress"
+      - "/deploy/kubernetes"
     schedule:
-      interval: "daily"
-  - package-ecosystem: "docker"
-    directory: "/wordpress/"
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 5
+
+  # MySQL in docker-compose.yml, wp-cli in tests/compose.smoke.yml
+  - package-ecosystem: "docker-compose"
+    directories:
+      - "/"
+      - "/tests"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 5
+
+  # Bundled WordPress plugins, theme and Composer plugins
+  - package-ecosystem: "composer"
+    directory: "/wordpress"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 5
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 5
+    groups:
+      # Majors stay in their own PRs, so they don't hold back the auto-merged updates
+      github-actions:
+        update-types: ["minor", "patch"]
