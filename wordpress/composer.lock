@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "95af4c98e016e8ee24d4a1efe7884696",
+    "content-hash": "7d509742687c206c182aa5bbf0fd5a99",
     "packages": [
         {
             "name": "composer/installers",
@@ -229,15 +229,15 @@
         },
         {
             "name": "wpackagist-plugin/windows-azure-storage",
-            "version": "4.3.2",
+            "version": "4.5.2",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/windows-azure-storage/",
-                "reference": "tags/4.3.2"
+                "reference": "tags/4.5.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/windows-azure-storage.4.3.2.zip"
+                "url": "https://downloads.wordpress.org/plugin/windows-azure-storage.4.5.2.zip"
             },
             "require": {
                 "composer/installers": "^1.0 || ^2.0"
