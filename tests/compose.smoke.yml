@@ -32,7 +32,7 @@ services:
       - "127.0.0.1:${SMOKE_PORT:-8089}:80"
 
   cli:
-    image: wordpress:cli-2.12.0
+    image: wordpress:cli-3.0.1
     profiles: [cli]
     # www-data on the Alpine-based images, so wp-cli can read the shared volume
     user: "82:82"
