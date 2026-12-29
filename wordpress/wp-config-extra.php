@@ -4,7 +4,7 @@
  * (see build-wp-config.sh). WORDPRESS_CONFIG_EXTRA runs first, so it can override any of these.
  */
 
-// Nginx Cache plugin (a must-use plugin in this image, see mu-plugins/stateless-wordpress-nginx-cache.php): purges
+// Nginx Cache plugin (always active in this image, see mu-plugins/stateless-wordpress-nginx-cache.php): purges
 // the FastCGI cache NGINX writes here whenever content changes
 defined( 'NGINX_CACHE_PATH' ) || define( 'NGINX_CACHE_PATH', '/var/www/html/cache' );
 defined( 'NGINX_AUTO_PURGE' ) || define( 'NGINX_AUTO_PURGE', 1 );
