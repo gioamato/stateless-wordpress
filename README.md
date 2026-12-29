@@ -16,7 +16,6 @@ The WordPress image is built for several PHP versions, each published as its own
 
 | PHP | Tags |
 |---|---|
-| 8.2 | `wordpress-php8.2-alpine`, `wordpress-php8.2-alpine-<commit>` |
 | 8.3 (default) | `wordpress-php8.3-alpine`, `wordpress-php8.3-alpine-<commit>`, `wordpress-alpine` |
 | 8.4 | `wordpress-php8.4-alpine`, `wordpress-php8.4-alpine-<commit>` |
 | 8.5 | `wordpress-php8.5-alpine`, `wordpress-php8.5-alpine-<commit>` |

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # usage: php-versions.sh [DOCKERFILE]
 # Prints the PHP versions the WordPress image is built for, as read from its Dockerfile, as
-# {"versions":["php8.2",...],"default":"php8.3"}: one entry per base-<version> stage, and the
+# {"versions":["php8.3",...],"default":"php8.3"}: one entry per base-<version> stage, and the
 # default of ARG PHP_VERSION (the version the floating wordpress-alpine tag follows).
 # Fails unless every base stage is FROM wordpress:<version>-fpm-alpine@sha256:<digest> AS base-<version>,
 # the default is one of them, and the final stage is FROM base-${PHP_VERSION}.

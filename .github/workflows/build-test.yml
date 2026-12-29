@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       targets:
-        description: JSON list of the builds to push, e.g. ["wordpress-php8.2","wordpress-php8.3","nginx"]
+        description: JSON list of the builds to push, e.g. ["wordpress-php8.3","wordpress-php8.4","nginx"]
         type: string
         default: "[]"
     secrets:

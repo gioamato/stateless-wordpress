@@ -5,7 +5,7 @@
 #   tests/smoke.sh                     build both images with Docker Compose, then test them
 #   SMOKE_NO_BUILD=1 tests/smoke.sh    test already-built images ($WORDPRESS_IMAGE / $NGINX_IMAGE,
 #                                      default stateless-wordpress:{wordpress,nginx}-test)
-#   SMOKE_PHP_VERSION=php8.2 ...       also check that the WordPress image runs that PHP version
+#   SMOKE_PHP_VERSION=php8.4 ...       also check that the WordPress image runs that PHP version
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

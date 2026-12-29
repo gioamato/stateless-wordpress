@@ -177,7 +177,7 @@ jobs:
         VERSIONS: ${{ needs.changes.outputs.versions }}
       run: |
         sha7="${GITHUB_SHA::7}"
-        # Title lists each image once with its versions, e.g. "wordpress php8.2/php8.3, nginx 1.31.8"
+        # Title lists each image once with its versions, e.g. "wordpress php8.3/php8.4, nginx 1.31.8"
         declare -A title_versions=()
         title_images=()
         notes="Built from ${GITHUB_SHA}, smoke-tested on linux/amd64 and linux/arm64 before tagging."$'\n'
