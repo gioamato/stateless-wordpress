@@ -22,7 +22,7 @@ Each image is published under three tags on [Docker Hub](https://hub.docker.com/
 
 The WordPress image is tagged by PHP version, like the official image's `php8.3-fpm-alpine`: WordPress itself is copied in on first boot and then kept up to date by its own updater (see [Environments](#environments)).
 
-A release is published only after both architectures pass the smoke test (see [Testing](#testing)), and only for the images whose directory changed.
+A release is published only after both architectures pass the smoke test (see [Testing](#testing)), and only for the images whose directory changed. Merges to `master` are released right away, auto-merged dependency updates by a daily run.
 
 ### Pinning in production
 
@@ -159,6 +159,16 @@ tests/smoke.sh
 ```
 
 The smoke test uses its own Compose project and port (`SMOKE_PORT`, default `8089`), so it can run next to the local development stack.
+
+## Dependency Updates
+
+Dependabot checks weekly and proposes versions that are at least 5 days old; security updates are not delayed. Once CI passes:
+
+| Update | Patch | Minor | Major |
+|---|---|---|---|
+| NGINX, Composer image, GitHub Actions | auto-merge | auto-merge | manual |
+| WordPress, wp-cli and MySQL images | auto-merge | manual | manual |
+| Bundled plugins and theme (`composer.json`) | manual | manual | manual |
 
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.

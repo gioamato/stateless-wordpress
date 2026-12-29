@@ -16,9 +16,17 @@ jobs:
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
       - name: Enable auto-merge
+        # Left for manual review: majors, bundled plugins/theme (the composer ecosystem), and
+        # minors of WordPress and MySQL, whose X.Y releases are feature releases
         if: |
-          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
-          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+          steps.metadata.outputs.package-ecosystem != 'composer' && (
+            steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+            (
+              steps.metadata.outputs.update-type == 'version-update:semver-minor' &&
+              steps.metadata.outputs.dependency-names != 'wordpress' &&
+              steps.metadata.outputs.dependency-names != 'mysql'
+            )
+          )
         run: gh pr merge --auto --squash "$PR_URL"
         env:
           PR_URL: ${{github.event.pull_request.html_url}}

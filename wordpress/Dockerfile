@@ -1,5 +1,5 @@
 # Build stage output is platform-independent, so run it natively on the build host
-FROM --platform=$BUILDPLATFORM composer:2.11.1 AS build
+FROM --platform=$BUILDPLATFORM composer:2.11.4 AS build
 WORKDIR /usr/src/app
 COPY composer.* ./
 RUN composer install --no-dev
@@ -11,7 +11,7 @@ RUN for file in `ls ./plugins/*.zip`; do unzip "${file}" -d "./wp-content/plugin
 
 # Tagged by PHP version: WordPress core is copied into the volume on first boot and then updates itself
 # (or, with WORDPRESS_STATELESS, is updated by deploying a newer image). Pinned by digest; Dependabot bumps it
-FROM wordpress:php8.3-fpm-alpine@sha256:82d93a279778e5307902813c402b9118521e8104459a0e350ed719f6d6c4d1ab
+FROM wordpress:php8.3-fpm-alpine@sha256:4346c4597e9b531f8681d1263daf6b42e135755fba2dd44155a7963f09cc570a
 
 # PHP defaults
 ENV PHP_MEMORY_LIMIT="128M"

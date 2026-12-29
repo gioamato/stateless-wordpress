@@ -41,7 +41,7 @@ services:
       FASTCGI_CACHE_VALID: 2h
 
   cli:
-    image: wordpress:cli-2.12.0
+    image: wordpress:cli-3.0.1
     profiles: [cli]
     # www-data on the Alpine-based images, so wp-cli can read the shared volume
     user: "82:82"
