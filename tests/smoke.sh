@@ -198,16 +198,16 @@ wp post create --post_status=publish --post_title="Cache purge check" >/dev/null
 expect_header / X-Cache MISS
 
 echo "# Client address (REAL_IP_FROM trusts only the network gateway, where requests from the host arrive)"
-# A probe printing the REMOTE_ADDR that WordPress sees after loading wp-config.php (wp-*.php is never
+# A probe printing the REMOTE_ADDR and X-Forwarded-For that WordPress sees after loading wp-config.php (wp-*.php is never
 # cached); php-fpm's own access log can't tell, since it logs the FastCGI peer (NGINX)
 # shellcheck disable=SC2016 # PHP code, not shell expansions
-echo '<?php require __DIR__ . "/wp-load.php"; echo $_SERVER["REMOTE_ADDR"];' \
+echo '<?php require __DIR__ . "/wp-load.php"; echo $_SERVER["REMOTE_ADDR"], " ", $_SERVER["HTTP_X_FORWARDED_FOR"];' \
 	| compose exec -T wordpress sh -c 'cat > /var/www/html/wp-ip-probe.php'
-expect_eq "REMOTE_ADDR forwarded by a trusted proxy" 203.0.113.7 \
+expect_eq "REMOTE_ADDR and X-Forwarded-For from a trusted proxy" "203.0.113.7 203.0.113.7" \
 	"$(curl -s -H 'X-Forwarded-For: 203.0.113.7' "${BASE}/wp-ip-probe.php")"
 # The WordPress container is not a trusted proxy: the address it forwards must be ignored
 replica_ip="$(compose exec -T wordpress hostname -i | tr -d '[:space:]')"
-expect_eq "REMOTE_ADDR when an untrusted peer forwards an address" "$replica_ip" \
+expect_eq "REMOTE_ADDR and X-Forwarded-For from an untrusted peer" "$replica_ip $replica_ip" \
 	"$(compose exec -T wordpress curl -s -H 'X-Forwarded-For: 198.51.100.9' http://nginx/wp-ip-probe.php)"
 compose exec -T wordpress rm -f /var/www/html/wp-ip-probe.php
 # An invalid REAL_IP_FROM stops NGINX before it starts (instead of writing a broken or wider config)

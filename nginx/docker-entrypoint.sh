@@ -53,7 +53,7 @@ if ! [[ "$FASTCGI_CACHE_VALID" =~ ^[0-9]+(ms|s|m|h|d|w|M|y)?$ ]]; then
 fi
 
 # Client addresses behind reverse proxies (NGINX Proxy Manager, an ingress controller, a CDN...): trust the
-# REAL_IP_HEADER (default X-Forwarded-For) only from the REAL_IP_FROM addresses/CIDRs (comma or space separated).
+# REAL_IP_HEADER (default X-Forwarded-For) only from the REAL_IP_FROM addresses/CIDRs (separated by commas, spaces or newlines).
 # With real_ip_recursive, X-Forwarded-For is walked back past every trusted proxy to the first untrusted address.
 : "${REAL_IP_HEADER:=X-Forwarded-For}"
 real_ip_conf=""
@@ -62,7 +62,8 @@ if [ -n "${REAL_IP_FROM:-}" ]; then
 		echo >&2 "error: REAL_IP_HEADER must be a header name such as X-Forwarded-For, got '$REAL_IP_HEADER'"
 		exit 1
 	fi
-	IFS=', ' read -r -a real_ip_sources <<< "$REAL_IP_FROM"
+	# -d '' reads every line, and makes read return 1 at the end of the input
+	IFS=$', \t\n' read -r -d '' -a real_ip_sources <<< "$REAL_IP_FROM" || true
 	for source in "${real_ip_sources[@]}"; do
 		if ! [[ "$source" =~ ^([0-9a-fA-F:.]+(/[0-9]{1,3})?|unix:)$ ]]; then
 			echo >&2 "error: REAL_IP_FROM entries must be addresses or CIDRs, got '$source'"
