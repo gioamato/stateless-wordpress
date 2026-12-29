@@ -21,12 +21,5 @@
     "wpackagist-plugin/nginx-cache": "1.0.8",
     "wpackagist-plugin/windows-azure-storage": "4.5.2",
     "wpackagist-theme/twentytwentyfive": "1.5"
-  },
-  "extra": {
-    "installer-paths": {
-      "wp-content/mu-plugins/{$name}/": [
-        "wpackagist-plugin/nginx-cache"
-      ]
-    }
   }
 }

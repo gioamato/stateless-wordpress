@@ -3,7 +3,7 @@
 ARG PHP_VERSION=php8.3
 
 # Build stage output is platform-independent, so run it natively on the build host
-FROM --platform=$BUILDPLATFORM composer:2.11.1 AS build
+FROM --platform=$BUILDPLATFORM composer:2.11.4 AS build
 WORKDIR /usr/src/app
 COPY composer.* ./
 RUN composer install --no-dev
@@ -18,9 +18,9 @@ RUN for file in `ls ./plugins/*.zip`; do unzip "${file}" -d "./wp-content/plugin
 # by deploying a newer image). Each is a FROM line pinned by digest, so Dependabot refreshes every digest;
 # BuildKit builds only the stage PHP_VERSION selects. To add a version, add its line here
 FROM wordpress:php8.2-fpm-alpine@sha256:6498fd5623c4f4085aea5c56a4b19bd5a69b4dd97923e71b0b72a27fb23a68cf AS base-php8.2
-FROM wordpress:php8.3-fpm-alpine@sha256:82d93a279778e5307902813c402b9118521e8104459a0e350ed719f6d6c4d1ab AS base-php8.3
-FROM wordpress:php8.4-fpm-alpine@sha256:d3dd20e58ada4d172fe6a580b31885d20f9514363ef8147ff9a48181ed4977d9 AS base-php8.4
-FROM wordpress:php8.5-fpm-alpine@sha256:58fc1e252c39e9c2939c4bc179cddb0ecbd583010dc46aafdd89cfee3f02ba03 AS base-php8.5
+FROM wordpress:php8.3-fpm-alpine@sha256:4346c4597e9b531f8681d1263daf6b42e135755fba2dd44155a7963f09cc570a AS base-php8.3
+FROM wordpress:php8.4-fpm-alpine@sha256:b50a834b0185d41089732edf77794280fa184201ff22aade0aa2580c8643295f AS base-php8.4
+FROM wordpress:php8.5-fpm-alpine@sha256:56cc249f07e5b368343609d236eb6d186d6a9574718001be318347a3748f8307 AS base-php8.5
 
 # Everything below is shared by every PHP version
 # hadolint ignore=DL3006

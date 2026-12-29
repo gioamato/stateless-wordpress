@@ -149,6 +149,8 @@ install_body="$(curl -s -X POST "${BASE}/wp-admin/install.php?step=2" \
 	--data-urlencode "blog_public=0" \
 	--data-urlencode "language=")"
 if grep -q 'Success!' <<<"$install_body"; then pass "install.php step 2"; else fail "install.php step 2 did not report success"; fi
+# The base image tag only names the PHP version, so show which WordPress a digest update brings
+echo "WordPress version: $(wp core version)"
 if wp core is-installed >/dev/null 2>&1; then pass "wp core is-installed"; else fail "wp core is-installed"; fi
 
 echo "# wp-config.php (official template with this image's hooks)"
@@ -165,11 +167,15 @@ expect_eq "file mods and auto-updates disabled (WORDPRESS_STATELESS=1)" "true tr
 	"$(compose run --rm -T -e WORDPRESS_STATELESS=1 cli wp eval 'echo var_export(DISALLOW_FILE_MODS, true), " ", var_export(AUTOMATIC_UPDATER_DISABLED, true);')"
 
 echo "# Bundled plugins, theme and language"
-# Nginx Cache is a must-use plugin: loaded without activation, with its settings pinned to the constants
+# A must-use plugin keeps Nginx Cache active without activation, with its settings pinned to the constants;
+# Nginx Cache itself is a normal plugin, so wp-admin can update it
 expect_line "must-use plugins" stateless-wordpress-nginx-cache "$(wp plugin list --status=must-use --field=name)"
 expect_eq "Nginx Cache loaded" yes "$(wp eval 'echo class_exists("NginxCache") ? "yes" : "no";')"
 expect_eq "nginx_cache_path (NGINX_CACHE_PATH)" /var/www/html/cache "$(wp option get nginx_cache_path)"
 expect_eq "nginx_auto_purge (NGINX_AUTO_PURGE)" 1 "$(wp option get nginx_auto_purge)"
+expect_line "active plugins" nginx-cache "$(wp plugin list --status=active --field=name)"
+wp plugin deactivate nginx-cache >/dev/null 2>&1 || true
+expect_line "active plugins after deactivating it" nginx-cache "$(wp plugin list --status=active --field=name)"
 expect_line "plugins" windows-azure-storage "$(wp plugin list --field=name)"
 expect_eq "active theme" twentytwentyfive "$(wp theme list --status=active --field=name)"
 expect_eq "locale" en_US "$(wp eval 'echo get_locale();')"
@@ -201,6 +207,9 @@ expect_status 403 /wp-config.php
 expect_status 403 /wp-config-docker.php
 expect_status 403 /wp-config-extra.php
 expect_status 403 /wp-config-sample.php
+# Editor backups are not PHP, so NGINX would serve them as plain text
+expect_status 403 /wp-config.php.bak
+expect_status 403 /wp-config.php~
 # Include-only PHP files (WordPress hardening guide, plus wp-settings.php in the root)
 for path in /wp-admin/includes/admin.php /wp-includes/version.php /wp-includes/js/tinymce/langs/wp-langs-en.php \
 	/wp-includes/theme-compat/header.php /wp-settings.php; do
