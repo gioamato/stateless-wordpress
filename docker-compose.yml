@@ -9,7 +9,7 @@ volumes:
 services:
   db:
     container_name: stateless-wordpress_db
-    image: mysql:8.4
+    image: mysql:26.10
     restart: always
     volumes:
       - db-data:/var/lib/mysql
@@ -32,6 +32,11 @@ services:
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
+      # Read by the wp-config.php of volumes created before the switch to WORDPRESS_*
+      WP_DB_HOST: db
+      WP_DB_NAME: wordpress
+      WP_DB_USER: wordpress
+      WP_DB_PASSWORD: wordpress
 
   nginx:
     container_name: stateless-wordpress_nginx
